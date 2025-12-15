@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<body style="text-align:center; padding-top:40px;">
+
+<h2>Tap to Capture</h2>
+
+<input type="file" accept="image/*" capture="camera" onchange="upload(this)">
+
+<script>
+function upload(input) {
+  const reader = new FileReader();
+  reader.onloadend = function() {
+    const base64 = reader.result.split(',')[1];
+
+    fetch("https://script.google.com/macros/s/AKfycbwZwaSwUugepH_8EFryhQZR64J9lHa8GgnCkL0K-FU2YDgpji-t_dchLtJ8eO1mHujI/exec", {
+      method: "POST",
+      body: new URLSearchParams({ image: base64 })
+    })
+    .then(() => alert("Photo uploaded successfully"))
+    .catch(() => alert("Upload failed"));
+  };
+  reader.readAsDataURL(input.files[0]);
+}
+</script>
+
+</body>
+</html>
